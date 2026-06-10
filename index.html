@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>ডিজিটাল কার্ড সার্ভিস – লাকি স্পিন</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --gold:#FFD93D;
+  --gold2:#FFA500;
+  --bg:#060B18;
+  --card:#0E1628;
+  --card2:#141E35;
+  --border:rgba(255,217,61,0.18);
+  --text:#F2EDDF;
+  --muted:#8891AA;
+  --green:#25D366;
+  --seg1:#0F2044;
+  --seg2:#1A0F3A;
+  --seg3:#0F2A18;
+  --seg4:#2A1400;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Hind Siliguri',sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ─── ANIMATED BG ─── */
+.bg-glow{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 60% 40% at 50% -10%, rgba(255,217,61,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 30% at 80% 110%, rgba(37,211,102,0.04) 0%, transparent 60%);
+}
+
+/* ─── WRAPPER ─── */
+.page{
+  position:relative;z-index:1;
+  max-width:460px;margin:0 auto;
+  padding:0 0 60px;
+}
+
+/* ─── HERO BANNER ─── */
+.hero{
+  background:linear-gradient(160deg,#0F2044 0%,#1A0F3A 50%,#0F2044 100%);
+  border-bottom:1px solid var(--border);
+  padding:28px 20px 24px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 100%, rgba(255,217,61,0.08) 0%, transparent 70%);
+}
+.brand-row{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  margin-bottom:16px;position:relative;
+}
+.brand-icon{
+  width:44px;height:44px;background:linear-gradient(135deg,var(--gold),var(--gold2));
+  border-radius:12px;display:flex;align-items:center;justify-content:center;
+  font-size:22px;box-shadow:0 4px 16px rgba(255,217,61,0.35);
+}
+.brand-name{
+  font-size:18px;font-weight:700;color:var(--text);letter-spacing:0.3px;
+  line-height:1.2;
+}
+.brand-name small{
+  display:block;font-size:11px;font-weight:400;color:var(--muted);letter-spacing:1px;
+  text-transform:uppercase;margin-top:1px;
+}
+.hero-title{
+  font-size:27px;font-weight:700;line-height:1.3;
+  position:relative;margin-bottom:10px;
+}
+.hero-title .highlight{
+  color:var(--gold);
+  text-shadow:0 0 20px rgba(255,217,61,0.4);
+}
+.hero-sub{
+  font-size:14px;color:var(--muted);line-height:1.7;position:relative;
+}
+.hero-sub strong{color:var(--text);}
+.flag-strip{
+  display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:14px;
+  position:relative;
+}
+.flag-pill{
+  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);
+  border-radius:100px;padding:5px 11px;font-size:12.5px;color:var(--muted);
+}
+
+/* ─── PRODUCT CARDS ─── */
+.section{padding:24px 16px 0;}
+.section-title{
+  font-size:15px;font-weight:700;color:var(--gold);
+  text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;
+  display:flex;align-items:center;gap:8px;
+}
+.section-title::after{
+  content:'';flex:1;height:1px;background:var(--border);
+}
+
+.product-hero-card{
+  background:linear-gradient(135deg,#0F2044 0%,#1A0F3A 100%);
+  border:1px solid var(--border);border-radius:18px;padding:20px;
+  margin-bottom:12px;
+  position:relative;overflow:hidden;
+}
+.product-hero-card::before{
+  content:'';position:absolute;top:-30px;right:-30px;
+  width:120px;height:120px;
+  background:radial-gradient(circle,rgba(255,217,61,0.1) 0%,transparent 70%);
+  border-radius:50%;
+}
+.card-eyebrow{
+  font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--gold);font-weight:600;margin-bottom:6px;
+}
+.card-headline{font-size:21px;font-weight:700;line-height:1.3;margin-bottom:8px;}
+.card-body{font-size:13.5px;color:var(--muted);line-height:1.7;}
+
+.feature-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  margin-top:14px;
+}
+.feat{
+  background:var(--card2);border:1px solid rgba(255,255,255,0.06);
+  border-radius:12px;padding:12px;
+  display:flex;flex-direction:column;gap:4px;
+}
+.feat-icon{font-size:20px;}
+.feat-label{font-size:12.5px;font-weight:600;color:var(--text);}
+.feat-note{font-size:11.5px;color:var(--muted);line-height:1.4;}
+
+/* package list */
+.packages{display:flex;flex-direction:column;gap:9px;margin-top:4px;}
+.pkg{
+  background:var(--card2);border:1px solid rgba(255,255,255,0.06);
+  border-radius:12px;padding:13px 14px;
+  display:flex;align-items:center;gap:12px;
+}
+.pkg-num{
+  width:40px;height:40px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:700;flex-shrink:0;
+}
+.pkg-num.n4{background:rgba(255,217,61,0.12);color:var(--gold);}
+.pkg-num.n5{background:rgba(37,211,102,0.12);color:#25D366;}
+.pkg-num.n6{background:rgba(99,102,241,0.15);color:#818cf8;}
+.pkg-num.n10{background:rgba(239,68,68,0.12);color:#f87171;}
+.pkg-info{flex:1;}
+.pkg-name{font-size:14px;font-weight:700;}
+.pkg-desc{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.4;}
+.pkg-badge{
+  font-size:11px;font-weight:700;
+  background:rgba(255,217,61,0.12);color:var(--gold);
+  border:1px solid rgba(255,217,61,0.25);
+  border-radius:100px;padding:3px 9px;white-space:nowrap;
+}
+
+/* how it works */
+.steps{display:flex;flex-direction:column;gap:0;}
+.step{
+  display:flex;gap:14px;align-items:flex-start;padding:12px 0;
+  border-bottom:1px solid rgba(255,255,255,0.04);
+}
+.step:last-child{border-bottom:none;}
+.step-dot{
+  width:32px;height:32px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;color:#060B18;flex-shrink:0;margin-top:2px;
+}
+.step-text strong{display:block;font-size:14px;font-weight:700;margin-bottom:3px;}
+.step-text span{font-size:13px;color:var(--muted);line-height:1.5;}
+
+/* ─── WHEEL AREA ─── */
+.wheel-area{
+  padding:28px 16px 20px;
+  display:flex;flex-direction:column;align-items:center;
+  gap:0;
+}
+.wheel-label{
+  font-size:13px;color:var(--muted);text-align:center;margin-bottom:20px;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:100px;padding:7px 18px;
+}
+.wheel-label span{color:var(--gold);font-weight:600;}
+
+.wheel-outer{
+  position:relative;
+  width:310px;height:310px;
+}
+.wheel-glow{
+  position:absolute;inset:-16px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,217,61,0.12) 0%,transparent 70%);
+  animation:pulse 2.5s ease-in-out infinite;
+}
+@keyframes pulse{
+  0%,100%{opacity:0.7;transform:scale(1);}
+  50%{opacity:1;transform:scale(1.05);}
+}
+.wheel-pointer{
+  position:absolute;top:-10px;left:50%;
+  transform:translateX(-50%);z-index:10;
+  filter:drop-shadow(0 2px 8px rgba(255,217,61,0.7));
+}
+.wheel-pointer svg{width:36px;height:36px;}
+canvas#wheel{
+  display:block;border-radius:50%;
+  box-shadow:
+    0 0 0 5px #0E1628,
+    0 0 0 8px rgba(255,217,61,0.3),
+    0 0 50px rgba(255,217,61,0.12);
+}
+.hub{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:52px;height:52px;
+  background:var(--bg);
+  border:3px solid var(--gold);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;z-index:5;
+  box-shadow:0 0 16px rgba(255,217,61,0.4);
+}
+
+.spin-btn{
+  margin-top:24px;
+  background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 100%);
+  color:#060B18;
+  font-family:'Hind Siliguri',sans-serif;
+  font-size:18px;font-weight:700;
+  border:none;border-radius:100px;
+  padding:16px 52px;cursor:pointer;
+  box-shadow:0 6px 28px rgba(255,165,0,0.4);
+  transition:transform 0.15s,box-shadow 0.15s;
+  position:relative;overflow:hidden;
+}
+.spin-btn::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,0.2),transparent);
+  border-radius:inherit;
+}
+.spin-btn:hover:not(:disabled){
+  transform:translateY(-3px);
+  box-shadow:0 10px 36px rgba(255,165,0,0.55);
+}
+.spin-btn:disabled{opacity:0.45;cursor:not-allowed;transform:none;}
+
+.spin-note{
+  margin-top:10px;font-size:12px;color:var(--muted);text-align:center;
+}
+
+/* ─── RESULT CARD ─── */
+.result-card{
+  display:none;width:calc(100% - 32px);margin:0 16px;
+  background:linear-gradient(135deg,#0F2044 0%,#1A0F3A 100%);
+  border:1.5px solid var(--gold);border-radius:22px;padding:28px 22px;
+  text-align:center;
+  animation:popIn 0.5s cubic-bezier(0.34,1.56,0.64,1);
+}
+.result-card.show{display:block;}
+@keyframes popIn{
+  from{opacity:0;transform:scale(0.8) translateY(20px);}
+  to{opacity:1;transform:scale(1) translateY(0);}
+}
+.rc-eyebrow{font-size:12px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
+.rc-emoji{font-size:48px;line-height:1;margin-bottom:8px;}
+.rc-prize{font-size:32px;font-weight:700;color:var(--gold);line-height:1.2;margin-bottom:4px;}
+.rc-sub{font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:24px;}
+.rc-divider{height:1px;background:var(--border);margin:0 -22px 20px;}
+
+/* ─── ALREADY SPUN ─── */
+.already-box{
+  display:none;width:calc(100% - 32px);margin:0 16px;
+  background:var(--card);border:1px solid rgba(255,255,255,0.08);
+  border-radius:18px;padding:24px 20px;text-align:center;
+}
+.already-box.show{display:block;}
+.already-box .ab-icon{font-size:36px;margin-bottom:10px;}
+.already-box h3{font-size:17px;font-weight:700;margin-bottom:8px;}
+.already-box p{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:20px;}
+
+/* ─── WHATSAPP BTN ─── */
+.wa-btn{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;background:var(--green);color:#fff;
+  font-family:'Hind Siliguri',sans-serif;
+  font-size:16px;font-weight:700;text-decoration:none;
+  border-radius:100px;padding:15px 20px;
+  box-shadow:0 6px 22px rgba(37,211,102,0.35);
+  transition:transform 0.15s,box-shadow 0.15s;
+}
+.wa-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(37,211,102,0.5);}
+.wa-btn svg{width:22px;height:22px;flex-shrink:0;}
+
+/* ─── TRUST STRIP ─── */
+.trust{
+  margin:24px 16px 0;
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;
+}
+.trust-item{
+  background:var(--card);border:1px solid rgba(255,255,255,0.06);
+  border-radius:14px;padding:14px 10px;text-align:center;
+}
+.trust-item .ti{font-size:22px;margin-bottom:5px;}
+.trust-item .tn{font-size:13px;font-weight:700;line-height:1.3;}
+.trust-item .ts{font-size:11px;color:var(--muted);margin-top:2px;}
+
+/* ─── FOOTER ─── */
+footer{
+  margin-top:32px;text-align:center;
+  padding:0 20px;
+  font-size:12px;color:rgba(136,145,170,0.5);
+  line-height:1.8;
+}
+footer a{color:var(--muted);text-decoration:none;}
+
+/* ─── CONFETTI ─── */
+#cc{position:fixed;inset:0;pointer-events:none;z-index:999;}
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+<canvas id="cc"></canvas>
+
+<div class="page">
+
+  <!-- ══ HERO ══ -->
+  <div class="hero">
+    <div class="brand-row">
+      <div class="brand-icon">📶</div>
+      <div class="brand-name">
+        ডিজিটাল কার্ড সার্ভিস
+        <small>Unlimited Internet Card</small>
+      </div>
+    </div>
+    <h1 class="hero-title">
+      প্রবাসে ইন্টারনেট খরচ<br>
+      <span class="highlight">৭০% কমিয়ে আনুন!</span>
+    </h1>
+    <p class="hero-sub">
+      সৌদি, দুবাই, কাতার ও কুয়েতে থাকেন?<br>
+      <strong>আমাদের আনলিমিটেড ইন্টারনেট কার্ড</strong> ব্যবহার করুন<br>
+      এবং আজই স্পিন করে আপনার অফার জিতুন!
+    </p>
+    <div class="flag-strip">
+      <span class="flag-pill">🇸🇦 সৌদি আরব</span>
+      <span class="flag-pill">🇦🇪 দুবাই</span>
+      <span class="flag-pill">🇶🇦 কাতার</span>
+      <span class="flag-pill">🇰🇼 কুয়েত</span>
+    </div>
+  </div>
+
+  <!-- ══ WHAT WE SELL ══ -->
+  <div class="section">
+    <div class="section-title">📦 আমাদের পণ্য</div>
+
+    <div class="product-hero-card">
+      <div class="card-eyebrow">আনলিমিটেড ইন্টারনেট কার্ড কী?</div>
+      <div class="card-headline">যেকোনো সিমে চলে,<br>ডেটা শেষ হয় না!</div>
+      <div class="card-body">
+        আমাদের আনলিমিটেড ইন্টারনেট কার্ড একটি বিশেষ রিচার্জ কার্ড যা দিয়ে আপনি সৌদি আরব, দুবাই, কাতারসহ ২৬টি দেশে যেকোনো সিমে ফুল স্পিডে আনলিমিটেড ইন্টারনেট ব্যবহার করতে পারবেন। কোনো লুকানো চার্জ নেই, কোনো ডেটা লিমিট নেই।
+      </div>
+      <div class="feature-grid">
+        <div class="feat">
+          <div class="feat-icon">📶</div>
+          <div class="feat-label">5G স্পিড</div>
+          <div class="feat-note">ফুল স্পিডে ইন্টারনেট চালান</div>
+        </div>
+        <div class="feat">
+          <div class="feat-icon">🔓</div>
+          <div class="feat-label">All SIM FREE</div>
+          <div class="feat-note">যেকোনো সিমে কাজ করে</div>
+        </div>
+        <div class="feat">
+          <div class="feat-icon">🌍</div>
+          <div class="feat-label">২৬টি দেশ</div>
+          <div class="feat-note">সারা মধ্যপ্রাচ্যে চলে</div>
+        </div>
+        <div class="feat">
+          <div class="feat-icon">💰</div>
+          <div class="feat-label">৭০% সাশ্রয়</div>
+          <div class="feat-note">স্বাভাবিক খরচের চেয়ে অনেক কম</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Packages -->
+    <div class="section-title">🎁 প্যাকেজ সমূহ</div>
+    <div class="packages">
+      <div class="pkg">
+        <div class="pkg-num n4">৪</div>
+        <div class="pkg-info">
+          <div class="pkg-name">৪টি কার্ড</div>
+          <div class="pkg-desc">৪টি আনলিমিটেড ইন্টারনেট কার্ড</div>
+        </div>
+        <div class="pkg-badge">স্পিন জিতুন</div>
+      </div>
+      <div class="pkg">
+        <div class="pkg-num n5">৫</div>
+        <div class="pkg-info">
+          <div class="pkg-name">৫টি কার্ড</div>
+          <div class="pkg-desc">৫টি আনলিমিটেড ইন্টারনেট কার্ড</div>
+        </div>
+        <div class="pkg-badge">স্পিন জিতুন</div>
+      </div>
+      <div class="pkg">
+        <div class="pkg-num n6">৬</div>
+        <div class="pkg-info">
+          <div class="pkg-name">৬টি কার্ড</div>
+          <div class="pkg-desc">৬টি আনলিমিটেড ইন্টারনেট কার্ড</div>
+        </div>
+        <div class="pkg-badge">স্পিন জিতুন</div>
+      </div>
+      <div class="pkg">
+        <div class="pkg-num n10">১০</div>
+        <div class="pkg-info">
+          <div class="pkg-name">১০টি কার্ড</div>
+          <div class="pkg-desc">১০টি কার্ড মাত্র ১০০০ টাকায়!</div>
+        </div>
+        <div class="pkg-badge">🔥 বেস্ট ডিল</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ HOW IT WORKS ══ -->
+  <div class="section" style="margin-top:8px;">
+    <div class="section-title">⚡ কীভাবে কাজ করে</div>
+    <div style="background:var(--card);border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:16px;">
+      <div class="steps">
+        <div class="step">
+          <div class="step-dot">১</div>
+          <div class="step-text">
+            <strong>স্পিন করুন</strong>
+            <span>নিচের বাটনে ক্লিক করে আপনার লাকি স্পিন করুন</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-dot">২</div>
+          <div class="step-text">
+            <strong>অফার দেখুন</strong>
+            <span>চাকা ঘুরে আপনার প্যাকেজ অফার দেখাবে</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-dot">৩</div>
+          <div class="step-text">
+            <strong>WhatsApp করুন</strong>
+            <span>বাটনে ক্লিক করুন, আমরা কার্ড পাঠিয়ে দেব</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ TRUST STRIP ══ -->
+  <div class="trust">
+    <div class="trust-item">
+      <div class="ti">⚡</div>
+      <div class="tn">দ্রুত ডেলিভারি</div>
+      <div class="ts">অর্ডারের পরপরই</div>
+    </div>
+    <div class="trust-item">
+      <div class="ti">🛡️</div>
+      <div class="tn">১০০% নিরাপদ</div>
+      <div class="ts">গ্যারান্টিযুক্ত</div>
+    </div>
+    <div class="trust-item">
+      <div class="ti">💬</div>
+      <div class="tn">সাপোর্ট</div>
+      <div class="ts">সর্বদা WhatsApp-এ</div>
+    </div>
+  </div>
+
+  <!-- ══ SPIN WHEEL ══ -->
+  <div class="section" style="margin-top:20px;">
+    <div class="section-title">🎰 লাকি স্পিন</div>
+  </div>
+
+  <div class="wheel-area">
+    <div class="wheel-label">
+      একবার স্পিন করুন এবং আপনার <span>বিশেষ প্যাকেজ</span> জিতুন!
+    </div>
+
+    <div class="wheel-outer">
+      <div class="wheel-glow"></div>
+      <div class="wheel-pointer">
+        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 33 L7 8 L18 15 L29 8 Z" fill="#FFD93D"/>
+          <path d="M18 33 L7 8 L18 15 L29 8 Z" stroke="#060B18" stroke-width="1.5" fill="none"/>
+        </svg>
+      </div>
+      <canvas id="wheel" width="310" height="310"></canvas>
+      <div class="hub">🎯</div>
+    </div>
+
+    <button class="spin-btn" id="spinBtn" onclick="doSpin()">
+      🎰 এখনই স্পিন করুন!
+    </button>
+    <p class="spin-note">⚠️ প্রতিটি ডিভাইসে মাত্র একবারই স্পিন করা যাবে</p>
+  </div>
+
+  <!-- Result -->
+  <div class="result-card" id="resultCard">
+    <div class="rc-eyebrow">🎉 অভিনন্দন! আপনি জিতেছেন</div>
+    <div class="rc-emoji" id="rcEmoji"></div>
+    <div class="rc-prize" id="rcPrize"></div>
+    <div class="rc-sub" id="rcSub"></div>
+    <div class="rc-divider"></div>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.6;">
+      নিচের বাটনে ক্লিক করুন।<br>
+      আপনার অফারটি স্বয়ংক্রিয়ভাবে WhatsApp-এ পাঠানো হবে।
+    </p>
+    <a class="wa-btn" id="waLinkResult" href="#" target="_blank">
+      <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp-এ অর্ডার করুন – 01764989605
+    </a>
+  </div>
+
+  <!-- Already spun -->
+  <div class="already-box" id="alreadyBox">
+    <div class="ab-icon">🔒</div>
+    <h3>আপনি আগেই স্পিন করেছেন!</h3>
+    <p>আপনার ডিভাইস থেকে ইতিমধ্যে একটি স্পিন দেওয়া হয়েছে।<br>
+    সরাসরি আমাদের WhatsApp-এ যোগাযোগ করে অর্ডার করুন।</p>
+    <a class="wa-btn" href="https://wa.me/8801764989605?text=আমি%20আনলিমিটেড%20ইন্টারনেট%20কার্ড%20অর্ডার%20করতে%20চাই।" target="_blank">
+      <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp-এ অর্ডার করুন
+    </a>
+  </div>
+
+  <footer>
+    ডিজিটাল কার্ড সার্ভিস<br>
+    WhatsApp: <a href="https://wa.me/8801764989605">01764989605</a><br>
+    <span style="font-size:10px;opacity:0.5">প্রতিটি ডিভাইসে মাত্র একবার স্পিন করা যাবে</span>
+  </footer>
+
+</div><!-- end .page -->
+
+<script>
+// ── Prizes (all Bengali) ─────────────────────────
+const PRIZES = [
+  {
+    label:'৪টি কার্ড',
+    emoji:'🎁',
+    sub:'আনলিমিটেড ইন্টারনেট কার্ড × ৪\nযেকোনো সিমে ব্যবহার করুন',
+    waMsg:'আসসালামু আলাইকুম! আমি লাকি স্পিন করে ৪টি কার্ডের অফার পেয়েছি। অর্ডার করতে চাই।',
+    seg:'#0D1E40',segLight:'#1A3366',text:'#FFD93D'
+  },
+  {
+    label:'৫টি কার্ড',
+    emoji:'🌟',
+    sub:'আনলিমিটেড ইন্টারনেট কার্ড × ৫\nঅতিরিক্ত ১টি কার্ড বোনাস!',
+    waMsg:'আসসালামু আলাইকুম! আমি লাকি স্পিন করে ৫টি কার্ডের অফার পেয়েছি। অর্ডার করতে চাই।',
+    seg:'#0D2E1A',segLight:'#165228',text:'#4ade80'
+  },
+  {
+    label:'৬টি কার্ড',
+    emoji:'💎',
+    sub:'আনলিমিটেড ইন্টারনেট কার্ড × ৬\nসবচেয়ে জনপ্রিয় প্যাকেজ!',
+    waMsg:'আসসালামু আলাইকুম! আমি লাকি স্পিন করে ৬টি কার্ডের অফার পেয়েছি। অর্ডার করতে চাই।',
+    seg:'#1A0F3A',segLight:'#2D1A6E',text:'#a78bfa'
+  },
+  {
+    label:'১০টি কার্ড',
+    emoji:'🔥',
+    sub:'মাত্র ১০০০ টাকায় ১০টি কার্ড!\nবেস্ট ভ্যালু প্যাকেজ',
+    waMsg:'আসসালামু আলাইকুম! আমি লাকি স্পিন করে ১০টি কার্ড ১০০০ টাকায় অফার পেয়েছি। অর্ডার করতে চাই।',
+    seg:'#2A1000',segLight:'#4A1E00',text:'#fb923c'
+  }
+];
+
+const WA_NUM = '8801764989605';
+const STORAGE_KEY = 'dcs_spun_v2';
+const N = PRIZES.length;
+const SEG = (2*Math.PI) / N;
+
+// ── Draw Wheel ───────────────────────────────────
+const canvas = document.getElementById('wheel');
+const ctx = canvas.getContext('2d');
+const CX = canvas.width/2, CY = canvas.height/2, R = CX - 4;
+
+let rot = 0, spinning = false;
+
+function drawWheel(r){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  for(let i=0;i<N;i++){
+    const p = PRIZES[i];
+    const a0 = r + i*SEG, a1 = a0 + SEG;
+
+    // segment fill with gradient
+    const grd = ctx.createRadialGradient(CX,CY,R*0.1,CX,CY,R);
+    grd.addColorStop(0, p.segLight);
+    grd.addColorStop(1, p.seg);
+    ctx.beginPath();
+    ctx.moveTo(CX,CY);
+    ctx.arc(CX,CY,R,a0,a1);
+    ctx.closePath();
+    ctx.fillStyle = grd;
+    ctx.fill();
+
+    // divider lines
+    ctx.beginPath();
+    ctx.moveTo(CX,CY);
+    ctx.arc(CX,CY,R,a0,a1);
+    ctx.closePath();
+    ctx.strokeStyle='rgba(255,255,255,0.06)';
+    ctx.lineWidth=1.5;
+    ctx.stroke();
+
+    // text
+    ctx.save();
+    ctx.translate(CX,CY);
+    ctx.rotate(a0 + SEG/2);
+
+    // emoji closer to center
+    ctx.font='18px serif';
+    ctx.textAlign='center';
+    ctx.fillText(p.emoji, R*0.45, 6);
+
+    // label
+    ctx.font='bold 14px "Hind Siliguri",sans-serif';
+    ctx.fillStyle = p.text;
+    ctx.textAlign='right';
+    ctx.fillText(p.label, R-12, -4);
+
+    ctx.restore();
+  }
+
+  // rim
+  ctx.beginPath();
+  ctx.arc(CX,CY,R,0,2*Math.PI);
+  ctx.strokeStyle='rgba(255,217,61,0.45)';
+  ctx.lineWidth=3;
+  ctx.stroke();
+
+  // inner ring
+  ctx.beginPath();
+  ctx.arc(CX,CY,R*0.18,0,2*Math.PI);
+  ctx.fillStyle='#060B18';
+  ctx.fill();
+  ctx.strokeStyle='rgba(255,217,61,0.4)';
+  ctx.lineWidth=2;
+  ctx.stroke();
+}
+
+drawWheel(0);
+
+// ── Spin ──────────────────────────────────────────
+function doSpin(){
+  if(spinning) return;
+  if(localStorage.getItem(STORAGE_KEY)){
+    showAlready();
+    return;
+  }
+  spinning = true;
+  document.getElementById('spinBtn').disabled = true;
+
+  const target = Math.floor(Math.random()*N);
+  const spins  = 6 + Math.random()*3;
+  // position pointer (top = -π/2) over target center
+  const endRot = rot + spins*2*Math.PI
+    + (-Math.PI/2 - (target*SEG + SEG/2) - rot % (2*Math.PI));
+  const dur    = 5500 + Math.random()*1000;
+  let start    = null;
+  const startRot = rot;
+  const delta  = endRot - startRot;
+
+  function ease(t){ return 1 - Math.pow(1-t, 4); }
+
+  function frame(ts){
+    if(!start) start = ts;
+    const t = Math.min((ts-start)/dur, 1);
+    rot = startRot + delta * ease(t);
+    drawWheel(rot);
+    if(t < 1){ requestAnimationFrame(frame); }
+    else{
+      spinning = false;
+      localStorage.setItem(STORAGE_KEY, String(target));
+      showResult(target);
+    }
+  }
+  requestAnimationFrame(frame);
+}
+
+function showResult(idx){
+  const p = PRIZES[idx];
+  document.getElementById('rcEmoji').textContent = p.emoji;
+  document.getElementById('rcPrize').textContent = p.label;
+  document.getElementById('rcSub').innerHTML = p.sub.replace('\n','<br>');
+
+  const url = `https://wa.me/${WA_NUM}?text=${encodeURIComponent(p.waMsg)}`;
+  document.getElementById('waLinkResult').href = url;
+
+  document.getElementById('resultCard').classList.add('show');
+  document.getElementById('spinBtn').style.display='none';
+  document.querySelector('.spin-note').style.display='none';
+
+  boom();
+
+  setTimeout(()=>{
+    document.getElementById('resultCard').scrollIntoView({behavior:'smooth',block:'center'});
+  },400);
+}
+
+function showAlready(){
+  const saved = localStorage.getItem(STORAGE_KEY);
+  document.getElementById('spinBtn').style.display='none';
+  document.querySelector('.spin-note').style.display='none';
+  document.getElementById('alreadyBox').classList.add('show');
+  if(saved!==null){
+    const idx = parseInt(saved);
+    if(!isNaN(idx) && PRIZES[idx]){
+      const p = PRIZES[idx];
+      const url=`https://wa.me/${WA_NUM}?text=${encodeURIComponent(p.waMsg)}`;
+      document.querySelector('#alreadyBox .wa-btn').href = url;
+    }
+  }
+}
+
+// check on load
+if(localStorage.getItem(STORAGE_KEY)!==null){
+  document.addEventListener('DOMContentLoaded', showAlready);
+}
+
+// ── Confetti ──────────────────────────────────────
+function boom(){
+  const cc=document.getElementById('cc');
+  cc.width=window.innerWidth; cc.height=window.innerHeight;
+  const cx=cc.getContext('2d');
+  const colors=['#FFD93D','#25D366','#60a5fa','#f87171','#fff','#fb923c','#a78bfa'];
+  const parts = Array.from({length:150},()=>({
+    x:Math.random()*cc.width, y:-20-Math.random()*80,
+    r:3+Math.random()*5,
+    c:colors[Math.floor(Math.random()*colors.length)],
+    vx:(Math.random()-0.5)*5,
+    vy:4+Math.random()*4,
+    rot:Math.random()*360,
+    rv:(Math.random()-0.5)*9
+  }));
+  let f=0;
+  (function draw(){
+    cx.clearRect(0,0,cc.width,cc.height);
+    parts.forEach(p=>{
+      cx.save();
+      cx.translate(p.x,p.y);
+      cx.rotate(p.rot*Math.PI/180);
+      cx.fillStyle=p.c;
+      cx.fillRect(-p.r,-p.r/2,p.r*2,p.r);
+      cx.restore();
+      p.x+=p.vx; p.y+=p.vy; p.vy+=0.09; p.rot+=p.rv;
+    });
+    if(++f<200) requestAnimationFrame(draw);
+    else cx.clearRect(0,0,cc.width,cc.height);
+  })();
+}
+</script>
+</body>
+</html>
